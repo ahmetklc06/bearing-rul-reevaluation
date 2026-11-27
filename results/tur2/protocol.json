@@ -1,0 +1,22 @@
+{
+  "label": "A: RUL(t) = (N-1-t)/(N-1)",
+  "window": 64,
+  "train_stride": 4,
+  "val_stride": 1,
+  "batch_size": 32,
+  "lr": 0.0003,
+  "weight_decay": 0.001,
+  "head_dropout": 0.3,
+  "rnn_dropout": 0.2,
+  "e_max": 100,
+  "scheduler": "CosineAnnealingLR(T_max=e_max)",
+  "grad_clip": 1.0,
+  "selection": "LOBO (koşul içi, rulman bazında) ortalama val RMSE, 5-epoch hareketli ortalama, argmin",
+  "final_training": "Tüm eğitim rulmanları, aynı çizelge, E* epoch'ta durdur, son ağırlıklar",
+  "val_seeds": [
+    7,
+    42,
+    123
+  ],
+  "gpu": "Tesla T4"
+}

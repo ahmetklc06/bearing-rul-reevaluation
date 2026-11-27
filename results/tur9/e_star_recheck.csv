@@ -1,0 +1,15 @@
+dataset,model,affected_folds,E_orig,E_control,E_new,val_orig,val_control,val_new
+FEMTO,LSTM,"Bearing1_1,Bearing3_2",30,30,6,0.1208,0.1208,0.1265
+FEMTO,LSTM [SmoothL1],"Bearing1_1,Bearing3_2",18,18,4,0.1224,0.1237,0.1411
+FEMTO,CNN-GRU,"Bearing1_1,Bearing3_2",14,14,16,0.1102,0.1103,0.1512
+FEMTO,Transformer,"Bearing1_1,Bearing3_2",27,27,27,0.176,0.1762,0.1513
+FEMTO,CNN-BiGRU,"Bearing1_1,Bearing3_2",5,5,4,0.1485,0.1488,0.1612
+FEMTO,CNN-BiGRU-MGT,"Bearing1_1,Bearing3_2",1,1,1,0.1759,0.176,0.1789
+FEMTO,CNN-BiGRU-MGT [SmoothL1],"Bearing1_1,Bearing3_2",1,1,1,0.1576,0.1576,0.1893
+XJTU,LSTM,Bearing3_1,1,1,1,0.1685,0.169,0.1689
+XJTU,LSTM [SmoothL1],Bearing3_1,1,1,1,0.1788,0.1793,0.1792
+XJTU,CNN-GRU,Bearing3_1,1,1,1,0.1748,0.1752,0.1751
+XJTU,Transformer,Bearing3_1,1,1,1,0.2407,0.2404,0.2404
+XJTU,CNN-BiGRU,Bearing3_1,1,1,1,0.2074,0.2079,0.2078
+XJTU,CNN-BiGRU-MGT,Bearing3_1,1,1,1,0.2135,0.2129,0.2128
+XJTU,CNN-BiGRU-MGT [SmoothL1],Bearing3_1,1,1,1,0.1979,0.1981,0.1979

@@ -1,0 +1,23 @@
+setting,dataset,model,runs,E_star,val_rmse
+pooled-A,FEMTO,CNN-BiGRU,18,1,0.2453
+pooled-A,FEMTO,CNN-BiGRU-MGT,18,1,0.2465
+pooled-A,FEMTO,CNN-BiGRU-MGT [SmoothL1],18,1,0.244
+pooled-A,FEMTO,LSTM,18,1,0.258
+pooled-A,XJTU,CNN-BiGRU,27,1,0.2544
+pooled-A,XJTU,CNN-BiGRU-MGT,27,1,0.253
+pooled-A,XJTU,CNN-BiGRU-MGT [SmoothL1],27,1,0.2479
+pooled-A,XJTU,LSTM,27,1,0.2449
+pooled-B,FEMTO,CNN-BiGRU,18,5,0.1485
+pooled-B,FEMTO,CNN-BiGRU-MGT,18,1,0.1759
+pooled-B,FEMTO,CNN-BiGRU-MGT [SmoothL1],18,1,0.1576
+pooled-B,FEMTO,CNN-GRU,18,14,0.1102
+pooled-B,FEMTO,LSTM,18,30,0.1208
+pooled-B,FEMTO,LSTM [SmoothL1],18,18,0.1224
+pooled-B,FEMTO,Transformer,18,27,0.176
+pooled-B,XJTU,CNN-BiGRU,27,1,0.2074
+pooled-B,XJTU,CNN-BiGRU-MGT,27,1,0.2135
+pooled-B,XJTU,CNN-BiGRU-MGT [SmoothL1],27,1,0.1979
+pooled-B,XJTU,CNN-GRU,27,1,0.1748
+pooled-B,XJTU,LSTM,27,1,0.1685
+pooled-B,XJTU,LSTM [SmoothL1],27,1,0.1788
+pooled-B,XJTU,Transformer,27,1,0.2407

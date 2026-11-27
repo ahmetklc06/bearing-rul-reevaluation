@@ -1,0 +1,9 @@
+CNN-BiGRU-MGT (önerilen; kodda 'w/o Attention'): 777,922 parametre
+CNN-BiGRU-MGT+MHA (kodda 'Proposed'): 844,226 parametre
+CNN-BiGRU+MHA (kodda 'w/o SSM'): 644,034 parametre
+CNN-BiGRU (kodda 'w/o Both'): 577,730 parametre
+MGT blok parametresi: 100,096
+Genişletilmiş temsil v boyutu: (2, 64, 256)  (B, W, 2d)
+Gate g boyutu (repeat öncesi): (2, 64, 128)  (B, W, d)
+Gate, repeat(1,1,2) ile [g; g] olarak 2d'ye genişletiliyor.
+Depthwise conv: kernel 3, padding 1 → simetrik (nedensel değil).

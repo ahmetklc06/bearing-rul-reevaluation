@@ -1,0 +1,42 @@
+{
+  "window": 64,
+  "train_stride": 4,
+  "val_stride": 1,
+  "batch_size": 32,
+  "lr": 0.0003,
+  "weight_decay": 0.001,
+  "head_dropout": 0.3,
+  "rnn_dropout": 0.2,
+  "e_max": 100,
+  "scheduler": "CosineAnnealingLR(T_max=e_max)",
+  "grad_clip": 1.0,
+  "val_seeds": [
+    7,
+    42,
+    123
+  ],
+  "settings": [
+    "cond-B",
+    "pooled-A",
+    "pooled-B"
+  ],
+  "scope_cond": "Koşul içi LOBO (Tur 2 ile aynı katlar)",
+  "scope_pooled": "Veri setindeki tüm eğitim rulmanları; doğrulama rulmanı dışarıda. StandardScaler her koşul için o koşulun eğitim rulmanlarına ayrı fit edilir.",
+  "label_A": "(N-1-t)/(N-1)",
+  "label_B": "FPT'ye kadar 1, sonra doğrusal 0. FPT: RMS HI + V2 kuralı, eğitim rulmanlarında donduruldu",
+  "fpt_rule": {
+    "hi": "RMS (özellik 0 ve 10), koşul bazlı medyan/IQR",
+    "median_filter": "max(5, N//100|1)",
+    "savgol": "(21,3)",
+    "baseline": 0.2,
+    "threshold": "median + max(4*MAD, 0.10*span)",
+    "persistence": "max(5, 0.02*N)",
+    "search_limit": "yok",
+    "fallback": "yok"
+  },
+  "baselines": [
+    "Sabit: eğitim pencere etiketlerinin ortalaması",
+    "Ridge(alpha=1): pencerenin son adım özellikleri + pencere ortalaması (40 boyut)"
+  ],
+  "phase_metrics": "Doğrulama rulmanının FPT'sine göre FPT öncesi / sonrası RMSE"
+}

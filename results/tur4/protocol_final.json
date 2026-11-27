@@ -1,0 +1,65 @@
+{
+  "frozen_at": "2026-11-18 09:19:52",
+  "main_setting": "pooled-B (Tur 3 doğrulamasında en iyi senaryo)",
+  "reference_setting": "pooled-A (aynı kapsam, yalnızca etiket farklı)",
+  "training": {
+    "window": 64,
+    "train_stride": 4,
+    "batch_size": 32,
+    "lr": 0.0003,
+    "weight_decay": 0.001,
+    "head_dropout": 0.3,
+    "rnn_dropout": 0.2,
+    "e_max": 100,
+    "scheduler": "CosineAnnealingLR(T_max=100), E* epoch'ta durdur, son ağırlıklar",
+    "grad_clip": 1.0,
+    "scaler": "Her koşul için o koşulun tüm eğitim rulmanlarına fit"
+  },
+  "e_star": "Pooled LOBO (15 kat x 3 seed) ortalama val RMSE, 5-epoch hareketli ortalama, argmin",
+  "models_main": [
+    "LSTM",
+    "LSTM [SmoothL1]",
+    "CNN-GRU",
+    "Transformer",
+    "CNN-BiGRU",
+    "CNN-BiGRU-MGT",
+    "CNN-BiGRU-MGT [SmoothL1]"
+  ],
+  "models_reference": [
+    "LSTM",
+    "CNN-BiGRU",
+    "CNN-BiGRU-MGT",
+    "CNN-BiGRU-MGT [SmoothL1]"
+  ],
+  "baselines": [
+    "Sabit tahmin (eğitim etiketlerinin ortalaması)",
+    "Ridge(alpha=1), 40 boyut"
+  ],
+  "final_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "test_trajectories": "Her iki veri setinde tam (arızaya kadar) test trajektorileri. XJTU Bearing1_5 (52) ve Bearing2_4 (42) adım < pencere (64) olduğu için dışarıda.",
+  "secondary": "XJTU-T80: aynı tahminler, yalnızca t < 0.8N'de biten pencereler",
+  "label_B_test": "FPT: RMS HI (koşul bazlı, eğitim rulmanlarına fit) + V2 kuralı, test rulmanının kendi tam trajektorisinden çevrim dışı (yalnızca etiket tanımı).",
+  "fpt_not_found": "FPT bulunamayan test rulmanları B metriklerinden çıkarılır, sayıları ve adları raporlanır; A referans metrikleri tüm rulmanları kapsar.",
+  "metrics": [
+    "Rulman bazında RMSE, rulmanlar üzerinden ortalama (makro)",
+    "FPT öncesi / sonrası RMSE",
+    "MAE",
+    "Geç tahmin oranı (tahmin > gerçek)",
+    "Pencere başına ortalama PHM-aligned ceza",
+    "Skill = 1 - RMSE / RMSE(sabit tahmin)"
+  ],
+  "postprocessing": "Yok (ham tahminler, [0,1] kırpma). Savitzky-Golay uygulanmaz.",
+  "statistics": "Seed bazında eşli Wilcoxon (K=10), önceden belirlenmiş karşılaştırma ailesi, Holm düzeltmesi. Aile: MGT vs CNN-BiGRU; MGT asym vs SmoothL1; LSTM asym vs SmoothL1; REF vs diğer her model; REF = her veri seti için pooled-B doğrulamasında en düşük val RMSE'li ana model.",
+  "_sha": "7bcd0ffe6e738545"
+}

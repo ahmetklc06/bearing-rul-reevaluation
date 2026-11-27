@@ -1,0 +1,21 @@
+{
+ "FEMTO": {
+  "Bearing1_1": 2452,
+  "Bearing1_2": 824,
+  "Bearing2_1": 878,
+  "Bearing2_2": 217,
+  "Bearing3_1": 490,
+  "Bearing3_2": 1598
+ },
+ "XJTU": {
+  "Bearing1_1": 74,
+  "Bearing1_2": 53,
+  "Bearing1_3": 103,
+  "Bearing2_1": 454,
+  "Bearing2_2": 57,
+  "Bearing2_3": 322,
+  "Bearing3_1": 2395,
+  "Bearing3_2": 1562,
+  "Bearing3_3": 341
+ }
+}

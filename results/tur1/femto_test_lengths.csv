@@ -1,0 +1,12 @@
+Bearing,cache_len,full_files,trunc_files,full_minus_trunc,official_RUL_steps,FEMTO_GT_in_code,code_matches_official,old_GT_at_last_step
+Bearing1_3,2375.0,,,,573.0,573,True,0.19470827281475067
+Bearing1_4,,,,,33.9,33,True,
+Bearing1_5,2463.0,,,,161.0,161,True,0.06173780560493469
+Bearing1_6,2448.0,,,,146.0,146,True,0.05666923522949219
+Bearing1_7,2259.0,,,,757.0,757,True,0.2513262629508972
+Bearing2_3,1955.0,,,,753.0,753,True,0.27843427658081055
+Bearing2_4,751.0,,,,139.0,139,True,0.15730337798595428
+Bearing2_5,2311.0,,,,309.0,309,True,0.11832061409950256
+Bearing2_6,701.0,,,,129.0,701,False,0.5007132887840271
+Bearing2_7,230.0,,,,58.0,129,False,0.3621169924736023
+Bearing3_3,434.0,,,,82.0,82,True,0.16085271537303925
