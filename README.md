@@ -11,7 +11,7 @@ Code, frozen protocol, saved predictions and result files for the manuscript *"D
 | `results/tur4/protocol_final.json` | The protocol frozen before the test evaluation, with its hash (`_sha`) |
 | `results/tur4/predictions.zip`, `results/tur10/predictions.zip` | Saved test predictions (one `.npy` file per label, dataset, model, seed and bearing); unzip in place before re-running `tur5`–`tur7` |
 | `feature_cache/` | Extracted features (20 time-domain features per snapshot) for all bearings |
-| `figures/` | Figures of the manuscript (PNG; PDF where available) |
+| `figures/` | Figures of the manuscript (PNG; PDF where available). Figs. 2, 3, 7, 8 and A2 were re-rendered from the same data with larger fonts and distinct line styles after `tur07` was run |
 | `supplementary_analyses.py` | Analyses computed from saved results: Table 8 and Fig. 10 (fixed bearing sets), Table 6 middle block, bearing-balanced constant predictor |
 | `make_summary_figures.py` | Figs. 1, 5, 6 and 9 from values in the result files |
 

@@ -13,24 +13,26 @@ from matplotlib.patches import FancyBboxPatch
 plt.rcParams.update({"font.family": "serif", "font.size": 9})
 
 # ---- Fig. 1: protocol
-fig, ax = plt.subplots(figsize=(7.2, 3.6)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(0, 5)
-def box(x, y, w, h, t, fc):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.04", fc=fc, ec="#333", lw=0.8))
-    ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=7.6)
+fig, ax = plt.subplots(figsize=(7.2, 4.3)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(0, 6)
+def box(x, y, w, h, t, fc, ls="-", fs=7.4):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.04", fc=fc, ec="#333", lw=0.8, ls=ls))
+    ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=fs)
 def arr(x1, y1, x2, y2): ax.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="->", lw=0.9, color="#333"))
-G, B, O, R = "#E8F1EC", "#E6EEF7", "#FBEBDD", "#F6E2E2"
-ax.text(2.35, 4.78, "Before testing (training bearings only)", ha="center", fontsize=8.5, weight="bold")
-ax.text(7.5, 4.78, "After protocol freeze", ha="center", fontsize=8.5, weight="bold")
-ax.plot([4.95, 4.95], [0.15, 4.7], ls="--", color="#999", lw=0.8)
-box(0.2, 3.75, 4.3, 0.75, "20 time-domain features per snapshot\ncondition-wise z-scoring (fit on training bearings)", G)
-box(0.2, 2.75, 4.3, 0.75, "Labels A (linear) and B (onset-based)\nFPT rule fixed on training bearings", G)
-box(0.2, 1.55, 4.3, 0.95, "Leave-one-bearing-out validation\n(cond / pooled scope × label A / B × 3 seeds)\n→ scenario choice and epoch count E*", B)
-box(0.2, 0.3, 4.3, 0.9, "Protocol frozen and hashed:\nscenarios, models, E*, metrics,\nexclusion rules, statistical comparisons", O)
-for y1, y2 in ((3.75, 3.5), (2.75, 2.5), (1.55, 1.2)): arr(2.35, y1, 2.35, y2)
-box(5.3, 3.45, 4.4, 1.0, "Final training on all training bearings\n(stop at E*, 10 seeds)", B)
-box(5.3, 2.05, 4.4, 1.05, "Single evaluation on test bearings\nmacro RMSE, phase-wise RMSE, late and\nsevere-late fractions, PHM-aligned penalty", R)
-box(5.3, 0.3, 4.4, 1.4, "Post-hoc analyses (no retraining)\nbearing-level bootstrap and sign tests\nFPT-rule sensitivity (81 settings)\nfailure analysis of test bearings", O)
-arr(4.5, 0.75, 5.3, 3.95); arr(7.5, 3.45, 7.5, 3.1); arr(7.5, 2.05, 7.5, 1.7)
+G, B, O, R, Y = "#E8F1EC", "#E6EEF7", "#FBEBDD", "#F6E2E2", "#FFF8DC"
+ax.text(2.35, 5.82, "Before the primary test evaluation", ha="center", fontsize=8.5, weight="bold")
+ax.text(7.5, 5.82, "After protocol freeze", ha="center", fontsize=8.5, weight="bold")
+ax.plot([4.95, 4.95], [0.1, 5.7], ls="--", color="#999", lw=0.8)
+box(0.15, 4.55, 4.4, 1.0, "FPT rule development (Section 3.4)\nheuristic design from training-bearing behaviour;\ntest-bearing HI plots also inspected in preliminary\ndiagnostics; sensitivity analysed in Section 5.5", Y, ls="--", fs=6.9)
+ax.text(0.3, 4.27, "Model development (training bearings only)", ha="left", fontsize=7.6, style="italic")
+ax.add_patch(FancyBboxPatch((0.1, 0.12), 4.5, 3.98, boxstyle="round,pad=0.03", fc="none", ec="#1A7A5E", lw=0.9))
+box(0.3, 3.2, 4.1, 0.75, "Features: 20 time-domain features per snapshot,\ncondition-wise z-scoring; labels A and B", G)
+box(0.3, 2.1, 4.1, 0.85, "Leave-one-bearing-out validation\n(cond / pooled scope × label A / B × 3 seeds)\n→ scenario choice and epoch count E*", B)
+box(0.3, 0.3, 4.1, 1.55, "Protocol frozen and hashed:\nscenarios, models, E*, metrics,\nexclusion rules, statistical comparisons", O)
+arr(4.05, 4.55, 4.05, 3.95); arr(2.35, 3.2, 2.35, 2.95); arr(2.35, 2.1, 2.35, 1.85)
+box(5.3, 4.55, 4.4, 0.95, "Final training on all training bearings\n(stop at E*, 10 seeds)", B)
+box(5.3, 3.1, 4.4, 1.1, "Primary test evaluation (single run)\nmacro RMSE, phase-wise RMSE, late and\nsevere-late fractions, PHM-aligned penalty", R)
+box(5.3, 0.3, 4.4, 2.45, "Post-hoc analyses\nbearing-level bootstrap and sign tests\nFPT-rule sensitivity (saved predictions)\nepoch sensitivity (separate retraining, 4 models)\nfailure analysis of test bearings", O)
+arr(4.4, 1.07, 5.3, 5.0); arr(7.5, 4.55, 7.5, 4.2); arr(7.5, 3.1, 7.5, 2.75)
 fig.tight_layout(); fig.savefig("fig01_protocol.png", dpi=300); plt.close(fig)
 
 # ---- Fig. 5: validation skill (1 - RMSE / RMSE_constant), Table 4
